@@ -30,6 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  font_awesome_flutter: ^11.0.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -41,9 +42,21 @@ dependencies:
   webview_flutter: ^4.10.0
   # Hands off to the native Google Maps app/browser (matches Linking.openURL)
   url_launcher: ^6.3.1
-  ionicons: ^0.2.2
+  firebase_core: ^4.12.1
+  firebase_auth: ^6.5.6
+  cloud_firestore: ^6.7.1
+  flutter_secure_storage: ^10.3.1
+  http: ^1.6.0
+  flutter_lucide: ^1.11.0
+  # RSA-OAEP client-side password encryption (Updated Authentication
+  # Workflow, Phase 1). pointycastle does the actual OAEP crypto;
+  # basic_utils parses the PEM public key into a pointycastle RSAPublicKey.
+  pointycastle: ^3.9.1
+  basic_utils: ^5.7.0
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.6
   flutter_test:
     sdk: flutter
 
@@ -143,3 +156,37 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+# Launcher icon is generated from the COMSATS crest (assets/logo.png).
+# The two source PNGs below are produced by tool/generate_icons.ps1 — edit the
+# logo and re-run that script rather than hand-editing them.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+
+# Native launch screen (OS draws this before Flutter exists). Composition must
+# match SplashScreen exactly: crest centered on #F8F9FA (gray-50 /
+# colors.background.primary). AuthGate then shows the same layout — one splash.
+#
+# App is light-only; *_dark mirrors light. After `flutter_native_splash:create`,
+# re-apply Theme.Light parents in values-night*/styles.xml (generator uses
+# Theme.Black) and set NormalTheme windowBackground to @color/splash_background.
+flutter_native_splash:
+  color: "#F8F9FA"
+  image: "assets/icon/splash_logo.png"
+  color_dark: "#F8F9FA"
+  image_dark: "assets/icon/splash_logo.png"
+  android: true
+  ios: false
+  web: false
+  fullscreen: false
+  android_gravity: center
+  android_12:
+    color: "#F8F9FA"
+    color_dark: "#F8F9FA"
+    image: "assets/icon/splash_logo_android12.png"
+    icon_background_color: "#F8F9FA"
+    image_dark: "assets/icon/splash_logo_android12.png"
+    icon_background_color_dark: "#F8F9FA"

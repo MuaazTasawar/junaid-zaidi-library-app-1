@@ -43,3 +43,21 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase — project-specific, don't commit
+.firebaserc
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+service-account*.json
+# Environment / secrets — .env.* also matches .env.example, allow it back
+!.env.example
+
+# Cloud Functions (Node.js) — added: Updated Authentication Workflow
+functions/node_modules/
+functions/lib/

@@ -1,13 +1,14 @@
 import 'package:flutter/widgets.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../navigation/routes.dart';
 import '../theme/accents.dart';
 
 /// Static "More" tab menu, grouped into sections. Items without a
 /// `routeName` are intentionally inert per the project brief ("does
-/// nothing on click" for Contact Us, Event Calendar, Junaid Zaidi Gallery)
-/// and are rendered with a "Coming soon" badge instead of navigation.
+/// nothing on click" for Event Calendar, Junaid Zaidi Gallery) and are
+/// rendered with a "Coming soon" badge instead of navigation. Contact Us
+/// now routes to ContactUsScreen instead of being inert.
 /// `accent` names a semantic color used to tint each item's icon chip,
 /// purely for visual categorization — not a status signal.
 enum MoreMenuSection { library, community }
@@ -34,7 +35,7 @@ final List<MoreMenuItem> moreMenu = [
   const MoreMenuItem(
     key: 'about',
     label: 'About',
-    icon: Ionicons.information_circle_outline,
+    icon: LucideIcons.info,
     routeName: MoreRoutes.about,
     section: MoreMenuSection.library,
     accent: AppAccent.brand,
@@ -42,7 +43,7 @@ final List<MoreMenuItem> moreMenu = [
   const MoreMenuItem(
     key: 'guides',
     label: 'Guides and Documentation',
-    icon: Ionicons.document_outline,
+    icon: LucideIcons.file,
     routeName: MoreRoutes.guides,
     section: MoreMenuSection.library,
     accent: AppAccent.success,
@@ -50,7 +51,7 @@ final List<MoreMenuItem> moreMenu = [
   const MoreMenuItem(
     key: 'map',
     label: 'Junaid Zaidi on Maps',
-    icon: Ionicons.map_outline,
+    icon: LucideIcons.map,
     routeName: MoreRoutes.map,
     section: MoreMenuSection.library,
     accent: AppAccent.warning,
@@ -58,15 +59,15 @@ final List<MoreMenuItem> moreMenu = [
   const MoreMenuItem(
     key: 'contact',
     label: 'Contact Us',
-    icon: Ionicons.call_outline,
-    routeName: null,
+    icon: LucideIcons.phone,
+    routeName: MoreRoutes.contact,
     section: MoreMenuSection.community,
     accent: AppAccent.error,
   ),
   const MoreMenuItem(
     key: 'calendar',
     label: 'Event Calendar',
-    icon: Ionicons.calendar_outline,
+    icon: LucideIcons.calendar,
     routeName: null,
     section: MoreMenuSection.community,
     accent: AppAccent.success,
@@ -74,7 +75,7 @@ final List<MoreMenuItem> moreMenu = [
   const MoreMenuItem(
     key: 'gallery',
     label: 'Junaid Zaidi Gallery',
-    icon: Ionicons.images_outline,
+    icon: LucideIcons.images,
     routeName: null,
     section: MoreMenuSection.community,
     accent: AppAccent.warning,

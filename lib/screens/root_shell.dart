@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../navigation/app_tab_scope.dart';
 import '../navigation/routes.dart';
@@ -12,10 +12,12 @@ import 'more/about/facts_screen.dart';
 import 'more/about/floor_plan_screen.dart';
 import 'more/about/rules_screen.dart';
 import 'more/about/staff_screen.dart';
+import 'more/contact_us_screen.dart';
 import 'more/guides_screen.dart';
 import 'more/map_screen.dart';
 import 'more/more_screen.dart';
 import 'more/profile_screen.dart';
+import 'more/request_password_change_screen.dart';
 
 /// Root navigation shell: bottom tab bar (Home / Library Resources /
 /// Explore Spaces / More) mirroring app/(tabs)/_layout.js, with a nested
@@ -40,8 +42,10 @@ class _RootShellState extends State<RootShell> {
   // heading), so it's the only route left without a wrapping AppBar here.
   static const Map<String, String> _moreStackTitles = {
     MoreRoutes.profile: 'Profile',
+    MoreRoutes.changePassword: 'Request Password Change',
     MoreRoutes.guides: 'Guides & Documentation',
     MoreRoutes.map: 'Junaid Zaidi on Maps',
+    MoreRoutes.contact: 'Contact Us',
     MoreRoutes.about: 'About',
     MoreRoutes.aboutFacts: 'Facts',
     MoreRoutes.aboutRules: 'Rules & Regulations',
@@ -54,10 +58,14 @@ class _RootShellState extends State<RootShell> {
     switch (settings.name) {
       case MoreRoutes.profile:
         page = const ProfileScreen();
+      case MoreRoutes.changePassword:
+        page = const RequestPasswordChangeScreen();
       case MoreRoutes.guides:
         page = const GuidesScreen();
       case MoreRoutes.map:
         page = const MapScreen();
+      case MoreRoutes.contact:
+        page = const ContactUsScreen();
       case MoreRoutes.about:
         page = const AboutScreen();
       case MoreRoutes.aboutFacts:
@@ -77,9 +85,9 @@ class _RootShellState extends State<RootShell> {
     final wrapped = title == null
         ? page
         : Scaffold(
-            appBar: AppBar(title: Text(title)),
-            body: page,
-          );
+      appBar: AppBar(title: Text(title)),
+      body: page,
+    );
     return MaterialPageRoute(builder: (_) => wrapped, settings: settings);
   }
 
@@ -129,19 +137,19 @@ class _RootShellState extends State<RootShell> {
                 unselectedLabelStyle: AppTypography.caption.toTextStyle(),
                 items: [
                   BottomNavigationBarItem(
-                    icon: Icon(_index == AppTabs.home ? Ionicons.home : Ionicons.home_outline),
+                    icon: Icon(LucideIcons.house),
                     label: 'Home',
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(_index == AppTabs.libraryResources ? Ionicons.library : Ionicons.library_outline),
+                    icon: Icon(LucideIcons.library),
                     label: 'Library Resources',
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(_index == AppTabs.exploreSpaces ? Ionicons.compass : Ionicons.compass_outline),
+                    icon: Icon(LucideIcons.compass),
                     label: 'Explore Spaces',
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(_index == AppTabs.more ? Ionicons.menu : Ionicons.menu_outline),
+                    icon: Icon(LucideIcons.menu),
                     label: 'More',
                   ),
                 ],

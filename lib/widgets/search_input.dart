@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../theme/theme.dart';
+import 'card.dart';
 
 /// Search Input variant: pill container, leading search icon, trailing
 /// clear (X) or loading spinner.
@@ -12,6 +13,7 @@ class SearchInput extends StatefulWidget {
   final String value;
   final ValueChanged<String> onChanged;
   final VoidCallback? onClear;
+  final ValueChanged<String>? onSubmitted;
   final String placeholder;
   final bool isSearching;
 
@@ -20,6 +22,7 @@ class SearchInput extends StatefulWidget {
     required this.value,
     required this.onChanged,
     this.onClear,
+    this.onSubmitted,
     this.placeholder = 'Search for books...',
     this.isSearching = false,
   });
@@ -68,10 +71,14 @@ class _SearchInputState extends State<SearchInput> {
   @override
   Widget build(BuildContext context) {
     final colors = useTheme(context);
+    final shadow = cardShadowDecoration(colors);
 
+    // White (light) / tertiary (dark) fill + always-on border so the bar
+    // separates from ScreenContainer's primary bg and faint photo wash.
+    // Transparent-border + secondary fill used to dissolve into gray-50.
     final backgroundColor =
-        colors.isDark ? colors.background.tertiary : colors.background.secondary;
-    final borderColor = _isFocused ? colors.text.primary : const Color(0x00000000);
+        colors.isDark ? colors.background.tertiary : const Color(0xFFFFFFFF);
+    final borderColor = _isFocused ? colors.brand : colors.border;
 
     return Container(
       height: 48,
@@ -80,16 +87,19 @@ class _SearchInputState extends State<SearchInput> {
         color: backgroundColor,
         borderRadius: BorderRadius.circular(AppRadius.full),
         border: Border.all(color: borderColor, width: 1),
+        boxShadow: shadow.boxShadow,
       ),
       child: Row(
         children: [
-          Icon(Ionicons.search, size: 18, color: colors.icon),
+          Icon(LucideIcons.search, size: 18, color: colors.icon),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: TextField(
               controller: _controller,
               focusNode: _focusNode,
               onChanged: widget.onChanged,
+              onSubmitted: widget.onSubmitted,
+              textInputAction: TextInputAction.search,
               style: AppTypography.bodyBase.toTextStyle(color: colors.text.primary),
               decoration: InputDecoration(
                 hintText: widget.placeholder,
@@ -115,7 +125,7 @@ class _SearchInputState extends State<SearchInput> {
               child: Semantics(
                 label: 'Clear search',
                 button: true,
-                child: Icon(Ionicons.close_circle, size: 18, color: colors.icon),
+                child: Icon(LucideIcons.circle_x, size: 18, color: colors.icon),
               ),
             ),
           ],
